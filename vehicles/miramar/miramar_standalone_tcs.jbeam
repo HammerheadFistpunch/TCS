@@ -1,0 +1,33 @@
+{
+"miramar_standalone_tcs": {
+    "information":{
+        "authors":"BeamNG",
+        "name":"Standalone Traction Control",
+        "value":1100,
+    },
+    "slotType" : "miramar_mod",
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$Drive_Wheel", "range", " ", "Traction Control", 1, 0, 1, "Drive", "FWD=0/RWD=1", {"stepDis":1}],
+        ["$Speed_Diff_Limit", "range", "rad/s", "Traction Control", 5.5, 1, 20, "Speed Differential Limit",     "Speed differential before throttle reduction", {"stepDis":0.25}],
+        ["$Speed_Ratio_Limit", "range", "%", "Traction Control", 1.06, 1.01, 1.25, "Speed Ratio Limit",     "Speed ratio before throttle reduction", {"stepDis":0.25,"minDis":1, "maxDis":25}],
+        ["$Speed_Margin", "range", "%", "Traction Control", 0.5, 0.05, 0.95, "Speed Margin",     "Above limit this amount use max throttle reduction", {"stepDis":5,"minDis":5, "maxDis":95}],
+        ["$Min_Engine_RPM", "range", "r/min", "Traction Control", 4500, 500, 9500, "Minimum Engine RPM",     "Deactivate TCS when engine RPM lower than this", {"stepDis":100}],
+        ["$Throttle_Cut", "range", "%", "Traction Control", 0.9, 0.01, 0.99, "Throttle Cut",     "Maximum throttle reduction", {"stepDis":1,"minDis":1, "maxDis":99}],
+        ["$Brake_Switch", "range", "%", "Traction Control", 0.2, 0.01, 0.99, "Brake Switch",     "Deactivates TCS when brake pedal is higher than this", {"stepDis":1,"minDis":1, "maxDis":99}],
+    ],
+    "controller": [
+        ["fileName"],
+        ["standaloneTCS", {}],
+    ],
+    "standaloneTCS": {
+        "tcsDriveWheel":"$Drive_Wheel",             //0 is FWD 1 is RWD
+        "tcsSpeedDiffLimit":"$Speed_Diff_Limit",    //speed diff before throttle reduction
+        "tcsSpeedRatioLimit":"$Speed_Ratio_Limit",  //speed ratio before throttle reduction
+        "tcsSpeedMargin":"$Speed_Margin",           //above limit this amount max throttle reduction
+        "tcsMinEngineRPM":"$Min_Engine_RPM",        //deactivate TCS when engine RPM lower than this
+        "tcsThrottleCut":"$Throttle_Cut",           //maximum throttle reduction
+        "tcsBrakeSwitch":"$Brake_Switch",           //deactivates TCS when brake higher than this
+    },
+},
+}
