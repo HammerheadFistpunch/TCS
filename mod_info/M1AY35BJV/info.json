@@ -1,0 +1,164 @@
+{
+    "attachments": [
+        {
+            "data_filename": "897659.png",
+            "original_filename": "tcslogic.png",
+            "thumb_filename": "thumbs\/897659.jpg"
+        },
+        {
+            "data_filename": "897670.png",
+            "original_filename": "additional.png",
+            "thumb_filename": "thumbs\/897670.jpg"
+        }
+    ],
+    "resource_id": 22144,
+    "current_version_id": 39936,
+    "download_count": 0,
+    "resource_version_id": 61054,
+    "version_string": "1.02",
+    "last_update": 1655813336,
+    "rating_avg": 5,
+    "rating_count": 0,
+    "rating_sum": 0,
+    "resource_category_id": 7,
+    "resource_date": 1648800782,
+    "review_count": 4,
+    "tag_line": "A performance-oriented traction control with KISS principle in mind.",
+    "update_count": 1,
+    "path": "M1AY35BJV\/39936\/",
+    "filename": "standalone_tcs_d0p.zip",
+    "title": "Aftermarket Standalone Customizable Traction Control",
+    "user_id": 333343,
+    "username": "default0.0player",
+    "tagid": "M1AY35BJV",
+    "message": "[SIZE=6]Aftermarket Standalone Customizable Traction Control[\/SIZE]\n\n\n[SIZE=5]Features:\n\nSimple, hassle-free logic[\/SIZE]: A lightweight, non-PID controller. Easy to implement, does not interfere with factory installed ESC\/DSE(if any).\n[ATTACH]897659[\/ATTACH]\n \n[SIZE=5]Performance oriented[\/SIZE]: Unlike safety-oriented factory installed ESC that is somewhat sluggish. This mod is capable of keeping the wheel slippage at optimal level during acceleration thanks to its very fast reaction speed. With this mod, driving powerful RWD vehicle(such as Barstow Nightsnake) feels like playing simcade driving games.\n[IMG]https:\/\/www.beamng.com\/attachments\/beam_simple_tcs_mod-gif.897533\/[\/IMG]\n\n[SIZE=5]Customizable[\/SIZE]: Tune the variables to suit your driving style.\n[IMG]https:\/\/www.beamng.com\/attachments\/beamngdrive-0241313750-release-x643_31_202211_26_14am-png.897532\/[\/IMG]\n[B]Brake Switch:[\/B] Apply more than this brake or handbrake disables traction control, for doing burnouts or left-foot braking.\n[B]Drive:[\/B] Set this to 0 if FWD, 1 if RWD.\n[B]Minimum Engine RPM:[\/B] To avoid engine bogging down to low torque RPM, TCS is only active at above this RPM.\n[B]Speed Differential Limit:[\/B] Set the allowed wheel slippage at low speeds where slip(dynamic friction) dominates traction.\n[B]Speed Margin:[\/B] Set the allowed overspin where TCS reduces throttle gradually, lower setting means sharper throttle cut.\n[B]Speed Ratio Limit:[\/B] Set the allowed wheel slippage at high speeds where [URL='https:\/\/upload.wikimedia.org\/wikipedia\/commons\/thumb\/f\/ff\/Creep_phenom.png\/800px-Creep_phenom.png']elastic creep[\/URL] dominates traction.\n[B]Throttle Cut:[\/B] Cut this amount of throttle at most.\n\n\n[SIZE=5]To use this mod, select it in \"Additional Modification\" part slot.[\/SIZE]\n[ATTACH]897670[\/ATTACH]\n\n[SIZE=5]Know problems:[\/SIZE]\nDoes not work in arcade shifting reverse\nOnly work with 4-wheelers\nDoes not work in electric vehicles due to exception caused by the lack of engine RPM.",
+    "category_title": "",
+    "prefix_title": "Beta",
+    "via": "packed by repo on Mon, 07 Apr 2025 08:11:22 GMT",
+    "hashes": [
+        [
+            "lua\/vehicle\/controller\/standaloneTCS.lua",
+            "9129f260ca1dec40"
+        ],
+        [
+            "vehicles\/barstow\/barstow_standalone_tcs.jbeam",
+            "191ac1b7ffe28cab"
+        ],
+        [
+            "vehicles\/scintilla\/scintilla_standalone_tcs.jbeam",
+            "86348ba9eee479b1"
+        ],
+        [
+            "vehicles\/wigeon\/wigeon_standalone_tcs.jbeam",
+            "534d0a83398af015"
+        ],
+        [
+            "vehicles\/pessima\/pessima_standalone_tcs.jbeam",
+            "cce3bd1f6f03810c"
+        ],
+        [
+            "vehicles\/van\/van_standalone_tcs.jbeam",
+            "06997179df929573"
+        ],
+        [
+            "vehicles\/covet\/covet_standalone_tcs.jbeam",
+            "f8f752c2c5559b42"
+        ],
+        [
+            "vehicles\/roamer\/roamer_standalone_tcs.jbeam",
+            "c40d71da83fc1b27"
+        ],
+        [
+            "vehicles\/legran\/legran_standalone_tcs.jbeam",
+            "c032f385024b35cc"
+        ],
+        [
+            "vehicles\/etkc\/etkc_standalone_tcs.jbeam",
+            "d07667989812db99"
+        ],
+        [
+            "vehicles\/autobello\/autobello_standalone_tcs.jbeam",
+            "1a65f7bae8d649ff"
+        ],
+        [
+            "vehicles\/pigeon\/pigeon_standalone_tcs.jbeam",
+            "905ca9304e937716"
+        ],
+        [
+            "vehicles\/burnside\/burnside_standalone_tcs.jbeam",
+            "b0479449d52010f2"
+        ],
+        [
+            "vehicles\/bastion\/bastion_standalone_tcs.jbeam",
+            "2a3e8ef9038fc677"
+        ],
+        [
+            "vehicles\/pickup\/pickup_standalone_tcs.jbeam",
+            "28663e75d6571369"
+        ],
+        [
+            "vehicles\/bolide\/bolide_standalone_tcs.jbeam",
+            "9cc794e0cd951370"
+        ],
+        [
+            "vehicles\/moonhawk\/moonhawk_standalone_tcs.jbeam",
+            "11de8da61f364a2b"
+        ],
+        [
+            "vehicles\/bx\/bx_standalone_tcs.jbeam",
+            "42bccf51f23c52ee"
+        ],
+        [
+            "vehicles\/fullsize\/fullsize_standalone_tcs.jbeam",
+            "05b9cf866f6197a4"
+        ],
+        [
+            "vehicles\/lansdale\/lansdale_standalone_tcs.jbeam",
+            "131d176a9c308030"
+        ],
+        [
+            "vehicles\/hopper\/hopper_standalone_tcs.jbeam",
+            "da6a3f4614bbcfda"
+        ],
+        [
+            "vehicles\/midsize\/midsize_standalone_tcs.jbeam",
+            "50442bfbbb22f777"
+        ],
+        [
+            "vehicles\/sbr\/sbr_standalone_tcs.jbeam",
+            "1883f2b601dce89a"
+        ],
+        [
+            "vehicles\/nine\/nine_standalone_tcs.jbeam",
+            "da9baeb1d5eeffce"
+        ],
+        [
+            "vehicles\/wendover\/wendover_standalone_tcs.jbeam",
+            "a55d1f291a3e3b1b"
+        ],
+        [
+            "vehicles\/vivace\/vivace_standalone_tcs.jbeam",
+            "ba926086dfaf2937"
+        ],
+        [
+            "vehicles\/sunburst2\/sunburst2_standalone_tcs.jbeam",
+            "0869330da8ce6441"
+        ],
+        [
+            "vehicles\/etk800\/etk800_standalone_tcs.jbeam",
+            "84dbcba6bb845786"
+        ],
+        [
+            "vehicles\/bluebuck\/bluebuck_standalone_tcs.jbeam",
+            "5b57ac3c4e97726f"
+        ],
+        [
+            "vehicles\/miramar\/miramar_standalone_tcs.jbeam",
+            "51d2005b6fa64cbd"
+        ],
+        [
+            "vehicles\/etki\/etki_standalone_tcs.jbeam",
+            "f06fdbf650c2c398"
+        ]
+    ]
+}
