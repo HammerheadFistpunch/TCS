@@ -1,0 +1,134 @@
+{
+"van_transfer_case_AWD_custom": {
+    "information":{
+        "authors":"Spython",
+        "name":"Full-time 4WD Transfer Case",
+        "value":2650,
+    },
+    "slotType" : "van_transfer_case",
+    "slots": [
+        ["type", "default","description"],
+        ["centerDiff","pickup_center_diff_viscous","Center Differential", {"coreSlot":true}],
+        ["rangeGears","rangeBox","Range gearing", {"coreSlot":true}],
+    ],
+    "controller": [
+        ["fileName"],
+        ["driveModes", {"name":"transfercaseControl"}]
+        ["full4wd", {"driveModesTransfercaseNames":["transfercaseControl"], "driveModesRangeNames":["transfercaseControl"]}]
+    ],
+
+    "powertrain" : [
+        ["type", "name", "inputName", "inputIndex"],
+		//non disconnecting front shaft
+        ["shaft", "transfercase_F", "transfercase", 2, { "friction":0.44, "dynamicFriction":0.00048, "uiName":"Front Output Shaft"}],
+    ],
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["van_transfer_case", ["van_transmission","van_engine"]],
+    ],
+    "nodes": [
+         ["id", "posX", "posY", "posZ"],
+         {"selfCollision":false},
+         {"collision":true},
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+         {"nodeWeight":18},
+         {"group":"van_transmission"},
+         ["tra2", -0.12, -0.7, 0.42],
+         ["tra3", 0.18, -0.7, 0.42],
+         {"group":""},
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":12600840,"beamDamp":390},
+          {"beamDeform":99750,"beamStrength":"FLT_MAX"},
+          ["tra2","tra1"],
+
+          ["tra2","e1r"],
+          ["tra2","e1l"],
+          ["tra2","e3r"],
+          ["tra2","e3l"],
+
+          ["tra3","e1r"],
+          ["tra3","e1l"],
+          ["tra3","e3r"],
+          ["tra3","e3l"],
+
+          ["tra3","tra2"],
+          ["tra3","tra1"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"van_transfer_case_4WD_torquesplit": {
+    "information":{
+        "authors":"Spython",
+        "name":"Full-time 4WD w. Tunable Torque Split",
+        "value":2650,
+    },
+    "slotType" : "van_transfer_case",
+    "slots": [
+        ["type", "default","description"],
+        ["centerDiff","pickup_center_diff_viscous","Center Differential"],
+        ["rangeGears","rangeBox","Range gearing"],
+    ],
+    "controller": [
+        ["fileName"],
+        ["driveModes", {"name":"transfercaseControl"}]
+        ["full4wd", {"driveModesTransfercaseNames":["transfercaseControl"], "driveModesRangeNames":["transfercaseControl"]}]
+    ],
+
+    "powertrain" : [
+        ["type", "name", "inputName", "inputIndex"],
+		//non disconnecting front shaft
+        ["shaft", "transfercase_F", "transfercase", 2, { "friction":0.44, "dynamicFriction":0.00048, "uiName":"Front Output Shaft"}],
+    ],
+	
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$diffTorqueSplit", "range", "", "Differentials", 0.5, 0.3, 0.7, "Torque split", "Rear torque bias", {"subCategory":"Center Differential", "minDis":30, "maxDis":70}],
+    ],
+
+    "transfercase" : {
+        "diffTorqueSplit":"$diffTorqueSplit",
+    },
+	
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["van_transfer_case", ["van_transmission","van_engine"]],
+    ],
+    "nodes": [
+         ["id", "posX", "posY", "posZ"],
+         {"selfCollision":false},
+         {"collision":true},
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+         {"nodeWeight":18},
+         {"group":"van_transmission"},
+         ["tra2", -0.12, -0.7, 0.42],
+         ["tra3", 0.18, -0.7, 0.42],
+         {"group":""},
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":12600840,"beamDamp":390},
+          {"beamDeform":99750,"beamStrength":"FLT_MAX"},
+          ["tra2","tra1"],
+
+          ["tra2","e1r"],
+          ["tra2","e1l"],
+          ["tra2","e3r"],
+          ["tra2","e3l"],
+
+          ["tra3","e1r"],
+          ["tra3","e1l"],
+          ["tra3","e3r"],
+          ["tra3","e3l"],
+
+          ["tra3","tra2"],
+          ["tra3","tra1"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+}

@@ -1,0 +1,8 @@
+{
+  "name_manual": "Keyboard",
+  "bindings": [
+    {"action": "togglefull4WDStatus", "control": "alt s"},
+    {"action": "togglefullRangeStatus", "control": "alt a"},
+
+  ]
+}

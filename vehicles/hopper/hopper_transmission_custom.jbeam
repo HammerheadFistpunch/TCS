@@ -1,0 +1,199 @@
+{
+"hopper_transfercase_AWD_custom": {
+    "information":{
+        "authors":"BeamNG",
+        "name":"Full time 4WD Transfer Case",
+        "value":750,
+    },
+    "slotType" : "hopper_transfercase",
+    "slots": [
+        ["type", "default","description"],
+        ["centerDiff","pickup_center_diff_viscous","Center Differential", {"coreSlot":true}],
+        ["rangeGears","rangeBox","Low Range Gearing", {"coreSlot":true}],
+    ],
+    "controller": [
+        ["fileName"],
+        ["driveModes", {"name":"transfercaseControl"}]
+        ["full4wd", {"driveModesTransfercaseNames":["transfercaseControl"], "driveModesRangeNames":["transfercaseControl"]}]
+    ],
+    "powertrain" : [
+        ["type", "name", "inputName", "inputIndex"],
+		//non-disconnecting front shaft
+        ["shaft", "transfercase_F", "transfercase", 2, { "friction":0.3, "dynamicFriction":0.00034, "uiName":"Front Output Shaft"}],
+    ],
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["hopper_transfercase", ["hopper_transmission","hopper_transfercase","hopper_engine"]],
+    ],
+    "props": [
+        ["func"      , "mesh"              , "idRef:", "idX:", "idY:"            , "baseRotation"        , "rotation"                 , "translation"        , "min", "max", "offset", "multiplier"],
+        ["transfercase_state",   "hopper_rangeselector",      "b9l","b9r","b8l",        {"x":90, "y":0, "z":0},     {"x":0, "y":0, "z":0},    {"x":0.0, "y":0.2, "z":0}, 0, 1, 0, 1, {"optional":true, "baseTranslation":{"x":0.25,"y":0.4, "z":-0.11}}],
+        ],
+    "nodes": [
+         ["id", "posX", "posY", "posZ"],
+         {"selfCollision":false},
+         {"collision":true},
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+         {"nodeWeight":16},
+         {"group":"hopper_transfercase"},
+         ["tra2", 0.0, 0.44, 0.43],
+         ["tra3", 0.207, -0.07, 0.408],
+         {"group":""},
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":12600840,"beamDamp":390},
+          {"beamDeform":99750,"beamStrength":"FLT_MAX"},
+          ["tra2","tra1"],
+
+          ["tra2","e1r"],
+          ["tra2","e1l"],
+          ["tra2","e3r"],
+          ["tra2","e3l"],
+
+          ["tra3","e1r"],
+          ["tra3","e1l"],
+          ["tra3","e3r"],
+          ["tra3","e3l"],
+
+          ["tra3","tra2"],
+          ["tra3","tra1"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"hopper_transfercase_4WD_torquesplit": {
+    "information":{
+        "authors":"BeamNG",
+        "name":"Full time 4WD w. Tunable Torque Split",
+        "value":750,
+    },
+    "slotType" : "hopper_transfercase",
+    "slots": [
+        ["type", "default","description"],
+        ["centerDiff","pickup_center_diff_viscous","Center Differential", {"coreSlot":true}],
+        ["rangeGears","rangeBox","Low Range Gearing", {"coreSlot":true}],
+    ],
+    "controller": [
+        ["fileName"],
+        ["driveModes", {"name":"transfercaseControl"}]
+        ["full4wd", {"driveModesTransfercaseNames":["transfercaseControl"], "driveModesRangeNames":["transfercaseControl"]}]
+    ],
+
+    "powertrain" : [
+        ["type", "name", "inputName", "inputIndex"],
+		//non-disconnecting front shaft
+        ["shaft", "transfercase_F", "transfercase", 2, { "friction":0.3, "dynamicFriction":0.00034, "uiName":"Front Output Shaft"}],
+    ],
+	
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$diffTorqueSplit", "range", "", "Differentials", 0.5, 0.3, 0.7, "Torque split", "Rear torque bias", {"subCategory":"Center Differential", "minDis":30, "maxDis":70}],
+    ],
+
+    "transfercase" : {
+        "diffTorqueSplit":"$diffTorqueSplit",
+    },
+	
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["hopper_transfercase", ["hopper_transmission","hopper_transfercase","hopper_engine"]],
+    ],
+    "props": [
+        ["func"      , "mesh"              , "idRef:", "idX:", "idY:"            , "baseRotation"        , "rotation"                 , "translation"        , "min", "max", "offset", "multiplier"],
+        ["transfercase_state",   "hopper_rangeselector",      "b9l","b9r","b8l",        {"x":90, "y":0, "z":0},     {"x":0, "y":0, "z":0},    {"x":0.0, "y":0.2, "z":0}, 0, 1, 0, 1, {"optional":true, "baseTranslation":{"x":0.25,"y":0.49, "z":-0.11}}],
+        ],
+    "nodes": [
+         ["id", "posX", "posY", "posZ"],
+         {"selfCollision":false},
+         {"collision":true},
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+         {"nodeWeight":16},
+         {"group":"hopper_transfercase"},
+         ["tra2", 0.0, 0.44, 0.43],
+         ["tra3", 0.207, -0.07, 0.408],
+         {"group":""},
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":12600840,"beamDamp":390},
+          {"beamDeform":99750,"beamStrength":"FLT_MAX"},
+          ["tra2","tra1"],
+
+          ["tra2","e1r"],
+          ["tra2","e1l"],
+          ["tra2","e3r"],
+          ["tra2","e3l"],
+
+          ["tra3","e1r"],
+          ["tra3","e1l"],
+          ["tra3","e3r"],
+          ["tra3","e3l"],
+
+          ["tra3","tra2"],
+          ["tra3","tra1"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"hopper_transfercase_4WD_speed": {
+    "information":{
+        "authors":"BeamNG",
+        "name":"Speedster Transfercase",
+        "value":750,
+    },
+    "slotType" : "hopper_transfercase",
+
+    "powertrain" : [
+        ["type", "name", "inputName", "inputIndex"],
+		//non-disconnecting front shaft
+        ["shaft", "transfercase_F", "transfercase", 2, { "friction":0.3, "dynamicFriction":0.00034, "uiName":"Front Output Shaft"}],
+		["shaft", "rangebox", "gearbox", 1, {"uiSimpleModeControl":false, "friction":0.05, "dynamicFriction":0.000354}],
+        ["transfercaseDiff", "transfercase", "rangebox", 1, {"diffType":"lsd", "lsdPreload":10, "lsdLockCoef":0.42, "lsdRevLockCoef":0.40, "friction":0.32, "dynamicFriction":0.00048, "torqueLossCoef":0.01, "uiName":"Center Differential","defaultVirtualInertia":0.1, "speedLimitCoef":0.1}],  
+    ],
+
+    "transfercase" : {
+        "diffTorqueSplit":0.6,
+    },
+	
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["hopper_transfercase", ["hopper_transmission","hopper_engine"]],
+    ],
+    "nodes": [
+         ["id", "posX", "posY", "posZ"],
+         {"selfCollision":false},
+         {"collision":true},
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+         {"nodeWeight":16},
+         {"group":"hopper_transfercase"},
+         ["tra2", 0.0, 0.44, 0.43],
+         ["tra3", 0.207, -0.07, 0.408],
+         {"group":""},
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":12600840,"beamDamp":390},
+          {"beamDeform":99750,"beamStrength":"FLT_MAX"},
+          ["tra2","tra1"],
+
+          ["tra2","e1r"],
+          ["tra2","e1l"],
+          ["tra2","e3r"],
+          ["tra2","e3l"],
+
+          ["tra3","e1r"],
+          ["tra3","e1l"],
+          ["tra3","e3r"],
+          ["tra3","e3l"],
+
+          ["tra3","tra2"],
+          ["tra3","tra1"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+}
