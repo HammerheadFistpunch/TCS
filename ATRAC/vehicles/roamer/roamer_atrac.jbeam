@@ -1,0 +1,26 @@
+{
+"roamer_atrac": {
+    "information":{
+        "authors":"BeamNG",
+        "name":"A-TRAC Off-Road Traction Control",
+        "value":1100,
+    },
+    "slotType" : "roamer_mod",
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$Slip_Threshold",   "range", "rad/s", "A-TRAC", 2.0,  0.5, 10.0, "Slip Threshold",    "Angular velocity delta between drive wheels before intervention", {"stepDis":0.5}],
+        ["$Max_Brake_Torque", "range", "Nm",    "A-TRAC", 800,  100, 2000, "Max Brake Torque",  "Maximum brake clamping force applied to spinning wheel", {"stepDis":50}],
+        ["$Gain_Ramp",        "range", "%",     "A-TRAC", 0.15, 0.05, 1.0, "Gain Ramp",         "Brake torque ramp speed (higher = more aggressive)", {"stepDis":0.05,"minDis":5,"maxDis":100}],
+    ],
+    "controller": [
+        ["fileName"],
+        ["atrac", {}],
+    ],
+    "atrac": {
+        "atracSlipThreshold":  "$Slip_Threshold",   // rad/s delta before intervention
+        "atracMaxBrakeTorque": "$Max_Brake_Torque",  // Nm clamp on spinning wheel
+        "atracGainRamp":       "$Gain_Ramp",         // ramp rate 0-1
+        "atracAxle":           "rear",               // roamer is RWD/4WD rear-biased
+    },
+},
+}

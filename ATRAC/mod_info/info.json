@@ -1,0 +1,7 @@
+{
+    "version_string": "0.1.0",
+    "title": "A-TRAC Off-Road Traction Control",
+    "tag_line": "Brake-clamping digital locker simulation for off-road use. No throttle cut. No smoothing. Just grip.",
+    "prefix_title": "Beta",
+    "message": "A-TRAC (Active Traction Control) simulates Toyota's off-road brake-clamping system.\n\nInstead of cutting throttle like a street TCS, it applies brake torque to the spinning wheel, forcing the open differential to transfer torque to the wheel with traction — exactly how the real system works.\n\nSupported vehicles: Roamer, Pickup, Bastion\n\nParameters:\n- Slip Threshold (rad/s): Angular velocity delta between drive wheels before intervention fires.\n- Max Brake Torque (Nm): Peak clamping force on the spinning wheel. Should match or exceed engine torque x final drive ratio for full lock simulation.\n- Gain Ramp: How fast brake torque builds. Higher = more aggressive response.\n\nInstall via the Additional Modifications part slot."
+}
